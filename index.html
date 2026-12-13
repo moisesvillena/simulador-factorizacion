@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de Factorización y Productos Notables: guía de casos, práctica aleatoria paramétrica y examen final seguro anti-F12 con informe PDF en LaTeX.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Simulador de Factorización · Matemática Básica</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b0d22'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fde68a' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='21'%3E(a+b)%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        ready: () => {
+          window.__mathJaxLoaded = true;
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async onerror="window.__mathJaxFailed = true;"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ ENCABEZADO ============ -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">(a±b)</div>
+        <div class="brand-text">
+          <h1>Simulador de Factorización</h1>
+          <p id="headerSubtitle">Matemática Básica · Factorización y Productos Notables</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="security-pill preview" id="securityBadge">Vista previa local</span>
+        <span class="session-pill" id="sessionId">Sesión #------</span>
+      </div>
+    </header>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="app-nav" aria-label="Secciones del simulador">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" id="tab-teoria" data-tab="teoria">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Teoría y Casos
+        </button>
+        <button type="button" class="tab-btn" id="tab-practica" data-tab="practica">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Práctica Aleatoria
+        </button>
+        <button type="button" class="tab-btn" id="tab-examen" data-tab="examen">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          Examen Final
+        </button>
+      </div>
+      <button type="button" class="btn-table-ref no-print" id="btnOpenCasesModal">
+        Guía de Casos
+      </button>
+    </nav>
+
+    <main>
+      <!-- ============ MÓDULO 1: TEORÍA ============ -->
+      <section id="teoria" class="section active" aria-labelledby="headingTeoria">
+        <div class="section-head">
+          <h2 id="headingTeoria">Guía Teórica: Productos Notables y Factorización</h2>
+          <p>Aprende a desarrollar productos notables, identificar el caso de factorización correcto y completar identidades algebraicas paso a paso.</p>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Productos Notables Fundamentales</h3>
+              <span class="theory-num">01</span>
+            </div>
+            <div class="formula-box">$$(u - w)(u + w) = u^2 - w^2, \qquad (u \pm w)^2 = u^2 \pm 2uw + w^2$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $(5x^2 - 8y^2)(5x^2 + 8y^2) = 25x^4 - 64y^4$. Y con fracciones: $\left(\frac{2}{5}m + \frac{3}{4}n\right)^2 = \frac{4}{25}m^2 + \frac{3}{5}mn + \frac{9}{16}n^2$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Factor Común (¡Siempre revisar primero!)</h3>
+              <span class="theory-num">02</span>
+            </div>
+            <div class="formula-box">$$ab + ac = a(b + c)$$</div>
+            <div class="example-box"><strong>Ejemplo combinado:</strong> $3x^2 - 75y^2 = 3(x^2 - 25y^2) = 3(x - 5y)(x + 5y)$; y $x^3 - x^2 - 2x = x(x - 2)(x + 1)$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Diferencia de Cuadrados y TCP</h3>
+              <span class="theory-num">03</span>
+            </div>
+            <div class="formula-box">$$u^2 - w^2 = (u - w)(u + w), \qquad u^2 \pm 2uw + w^2 = (u \pm w)^2$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $1 - m^2n^4 = (1 - mn^2)(1 + mn^2)$. En un TCP, verifica que el término central sea exactamente $2uw$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Trinomio $x^2 + bx + c$</h3>
+              <span class="theory-num">04</span>
+            </div>
+            <div class="formula-box">$$x^2 + (r_1 + r_2)x + r_1 r_2 = (x + r_1)(x + r_2)$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $m^2 + 19m + 48$: buscamos dos números que sumen $19$ y multipliquen $48$ ($16$ y $3$) $\Rightarrow (m + 16)(m + 3)$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Trinomio $ax^2 + bx + c$ ($a \neq 1$)</h3>
+              <span class="theory-num">05</span>
+            </div>
+            <div class="formula-box">$$ax^2 + bx + c = (px + q)(rx + s), \quad pr=a,\; qs=c,\; ps+qr=b$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $2a^2 - 5a - 12 = (2a + 3)(a - 4)$, pues $(2a)(-4) + (3)(a) = -8a + 3a = -5a$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Suma y Diferencia de Cubos Perfectos</h3>
+              <span class="theory-num">06</span>
+            </div>
+            <div class="formula-box">$$u^3 \pm w^3 = (u \pm w)(u^2 \mp uw + w^2)$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $125x^3 - 27y^6 = (5x - 3y^2)(25x^2 + 15xy^2 + 9y^4)$. ¡Atención: en el segundo factor va $uw$, nunca $2uw$!</div>
+          </article>
+        </div>
+
+        <div class="laws-summary-card">
+          <h3>Mapa Rápido: ¿Cómo elegir el caso de factorización?</h3>
+          <table class="laws-table">
+            <thead>
+              <tr>
+                <th>Paso / Términos</th>
+                <th>Caso a aplicar</th>
+                <th>Fórmula guía</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Paso 0 (siempre)</strong></td><td>Factor común monomio</td><td>$ax + ay = a(x + y)$</td></tr>
+              <tr><td><strong>2 términos (resta)</strong></td><td>Diferencia de cuadrados</td><td>$u^2 - w^2 = (u - w)(u + w)$</td></tr>
+              <tr><td><strong>2 términos (cubos)</strong></td><td>Suma o diferencia de cubos</td><td>$u^3 \pm w^3 = (u \pm w)(u^2 \mp uw + w^2)$</td></tr>
+              <tr><td><strong>3 términos (extremos cuad.)</strong></td><td>Trinomio cuadrado perfecto</td><td>$u^2 \pm 2uw + w^2 = (u \pm w)^2$</td></tr>
+              <tr><td><strong>3 términos ($a = 1$)</strong></td><td>Trinomio $x^2 + bx + c$</td><td>Buscar $r_1 + r_2 = b$ y $r_1 r_2 = c$</td></tr>
+              <tr><td><strong>3 términos ($a \neq 1$)</strong></td><td>Trinomio $ax^2 + bx + c$ (aspa)</td><td>$(px + q)(rx + s)$ con $ps + qr = b$</td></tr>
+              <tr><td><strong>4 términos</strong></td><td>Agrupación de términos</td><td>Agrupar de 2 en 2 y sacar binomio común</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnGoPractice">Comenzar Práctica →</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btnGoExam">Ir al Examen Final</button>
+        </div>
+      </section>
+
+      <!-- ============ MÓDULO 2: PRÁCTICA ============ -->
+      <section id="practica" class="section" aria-labelledby="headingPractica">
+        <div class="section-head">
+          <h2 id="headingPractica">Módulo de Práctica</h2>
+          <p>Practica con ejercicios 100% aleatorios de productos notables, factorización completa e identidades. Abre la <strong>Guía de Casos</strong> arriba si necesitas recordar una fórmula.</p>
+        </div>
+
+        <div class="filter-bar" id="practiceFilters" role="group" aria-label="Filtrar ejercicios por tema">
+          <button type="button" class="filter-chip active" data-cat="TODAS">Todos los temas</button>
+          <button type="button" class="filter-chip" data-cat="Productos Notables">Productos Notables</button>
+          <button type="button" class="filter-chip" data-cat="Factor Común y Agrupación">Factor Común / Agrupación</button>
+          <button type="button" class="filter-chip" data-cat="Diferencia de Cuadrados y TCP">Dif. Cuadrados y TCP</button>
+          <button type="button" class="filter-chip" data-cat="Trinomios Cuadráticos">Trinomios</button>
+          <button type="button" class="filter-chip" data-cat="Suma y Diferencia de Cubos">Cubos</button>
+          <button type="button" class="filter-chip" data-cat="Completar Identidades">Completar Espacios</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card ok">
+            <span class="metric-label">Correctas</span>
+            <span class="metric-value" id="pCorrect">0</span>
+          </div>
+          <div class="metric-card bad">
+            <span class="metric-label">Incorrectas</span>
+            <span class="metric-value" id="pIncorrect">0</span>
+          </div>
+          <div class="metric-card rem">
+            <span class="metric-label">Restantes</span>
+            <span class="metric-value" id="pRemaining">10</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="practiceProgress" style="width: 0%;"></div>
+        </div>
+
+        <div id="practiceContainer" class="exercise-card"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn btn-outline" id="btnPrevPractice" disabled>← Anterior</button>
+          <button type="button" class="btn btn-danger-soft" id="btnResetPractice">Generar nueva práctica</button>
+          <button type="button" class="btn btn-primary" id="btnNextPractice" disabled>Siguiente →</button>
+        </div>
+        <p class="keyboard-hint">Atajos de teclado: teclas A–D (o 1–4) para responder · flechas ← / → para navegar.</p>
+      </section>
+
+      <!-- ============ MÓDULO 3: EXAMEN FINAL ============ -->
+      <section id="examen" class="section" aria-labelledby="headingExamen">
+        <div class="section-head">
+          <h2 id="headingExamen">Examen Final</h2>
+          <p>Cada intento genera 10 ejercicios únicos de Factorización y Productos Notables. El servidor califica tu prueba y envía un informe PDF en LaTeX al docente.</p>
+        </div>
+
+        <div id="examStart" class="exam-intro">
+          <div id="backendSetupNotice" class="info-banner setup" style="display:none;">
+            <strong>Modo Vista Previa Local:</strong> Aún no se ha vinculado la URL de Google Apps Script en <code>config.js</code>. Cuando la conectes, las respuestas quedarán 100% ocultas ante F12, se guardarán en Google Sheets y llegará el informe PDF en LaTeX a <code>mvillenam@udr.edu.ec</code>.
+          </div>
+
+          <div class="exam-rules">
+            <div class="rule-box">
+              <strong id="ruleCount">10 preguntas</strong>
+              <span>Datos únicos por intento</span>
+            </div>
+            <div class="rule-box">
+              <strong id="ruleDuration">25 minutos</strong>
+              <span>Tiempo máximo</span>
+            </div>
+            <div class="rule-box">
+              <strong id="rulePass">60% mínima</strong>
+              <span>Nota aprobatoria</span>
+            </div>
+          </div>
+
+          <div class="student-card">
+            <h3>Datos del Estudiante</h3>
+            <p class="subtitle">Ten papel y lápiz listos para comprobar tus factores. No salgas de esta pestaña durante el examen.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="studentFirstName">Nombre <span class="req">*</span></label>
+                <input type="text" id="studentFirstName" class="input-control" placeholder="Ej. María" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentLastName">Apellido <span class="req">*</span></label>
+                <input type="text" id="studentLastName" class="input-control" placeholder="Ej. Villena" autocomplete="family-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentEmail">Correo institucional <span class="opt">(opcional)</span></label>
+                <input type="email" id="studentEmail" class="input-control" placeholder="estudiante@udr.edu.ec" autocomplete="email" maxlength="100">
+              </div>
+              <div class="form-field">
+                <label for="studentCourse">Paralelo / Curso <span class="opt">(opcional)</span></label>
+                <input type="text" id="studentCourse" class="input-control" placeholder="Ej. Nivelación - Paralelo A" maxlength="40">
+              </div>
+            </div>
+
+            <div id="studentFormError" class="form-error" role="alert"></div>
+
+            <div class="info-banner mail">
+              Al finalizar, tu calificación e informe oficial en PDF (compilado con LaTeX) se enviarán automáticamente a <strong id="targetEmailDisplay">mvillenam@udr.edu.ec</strong>.
+            </div>
+          </div>
+
+          <div class="section-cta" style="margin-top: 0;">
+            <button type="button" class="btn btn-primary btn-lg" id="btnStartExam">Iniciar Examen Final →</button>
+          </div>
+        </div>
+
+        <div id="examContent" style="display:none;">
+          <div class="exam-topbar">
+            <div class="student-tag" id="examStudentBadge">Estudiante</div>
+            <div class="timer-badge" id="timer">25:00</div>
+          </div>
+
+          <div id="tabWarningBar" class="tab-warning-bar" role="status"></div>
+
+          <div class="exam-dots" id="examDots" aria-label="Navegación entre preguntas"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="examProgress" style="width: 0%;"></div>
+          </div>
+
+          <div id="examContainer" class="exercise-card"></div>
+
+          <div class="exercise-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevExam" disabled>← Anterior</button>
+            <span class="question-counter" id="examCounter">Pregunta 1 de 10</span>
+            <button type="button" class="btn btn-primary" id="btnNextExam" disabled>Siguiente →</button>
+          </div>
+        </div>
+
+        <div id="examResult" class="result-summary" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Simulador de Factorización y Productos Notables · Matemática Básica (UDR)</span>
+      <span>18 plantillas paramétricas · Informe PDF en LaTeX</span>
+    </footer>
+  </div>
+
+  <!-- ============ MODAL GUÍA DE CASOS ============ -->
+  <div class="modal-backdrop" id="casesModal" role="dialog" aria-modal="true" aria-labelledby="casesModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="casesModalTitle" style="margin-bottom:0;">Guía Rápida · Productos Notables y Factorización</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseCasesModal">Cerrar ✕</button>
+      </div>
+      <table class="laws-table">
+        <thead>
+          <tr>
+            <th>Caso / Identidad</th>
+            <th>Fórmula</th>
+            <th>Consejo clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Suma por diferencia</td><td>$(u - w)(u + w) = u^2 - w^2$</td><td>Sin término central; siempre signo menos</td></tr>
+          <tr><td>Binomio al cuadrado</td><td>$(u \pm w)^2 = u^2 \pm 2uw + w^2$</td><td>No olvides el doble producto $2uw$</td></tr>
+          <tr><td>Producto con término común</td><td>$(x + a)(x + b) = x^2 + (a+b)x + ab$</td><td>Suma en el medio, producto al final</td></tr>
+          <tr><td>Factor común</td><td>$ab + ac = a(b + c)$</td><td>Extrae siempre MCD numérico y menor exponente</td></tr>
+          <tr><td>Agrupación</td><td>$ax + ay + bx + by = (a+b)(x+y)$</td><td>Agrupa de 2 en 2 hasta ver el binomio repetido</td></tr>
+          <tr><td>Diferencia de cuadrados</td><td>$u^2 - w^2 = (u - w)(u + w)$</td><td>Saca raíz cuadrada a ambos términos</td></tr>
+          <tr><td>Trinomio $x^2 + bx + c$</td><td>$(x + r_1)(x + r_2)$</td><td>$r_1 + r_2 = b$ y $r_1 r_2 = c$</td></tr>
+          <tr><td>Trinomio $ax^2 + bx + c$</td><td>$(px + q)(rx + s)$</td><td>Verifica el aspa: $ps + qr = b$</td></tr>
+          <tr><td>Diferencia de cubos</td><td>$u^3 - w^3 = (u - w)(u^2 + uw + w^2)$</td><td>Segundo factor todo positivo y sin $2$</td></tr>
+          <tr><td>Suma de cubos</td><td>$u^3 + w^3 = (u + w)(u^2 - uw + w^2)$</td><td>Signo menos solo en $-uw$</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ MODAL CONFIRMACIÓN ============ -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">Confirmar envío</h3>
+      <p id="confirmModalMessage">¿Deseas finalizar y enviar tu examen ahora?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="confirmModalCancel">Seguir revisando</button>
+        <button type="button" class="btn btn-success btn-sm" id="confirmModalOk">Confirmar y enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=1"></script>
+  <script src="factoring-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
