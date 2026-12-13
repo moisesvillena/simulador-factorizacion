@@ -11,7 +11,7 @@ window.SIMULADOR_CONFIG = {
   docenteEmail: 'mvillenam@udr.edu.ec',
   institucion: 'Matemática Básica · Factorización y Productos Notables',
   backendType: 'apps_script',
-  backendUrl: '',
+  backendUrl: 'https://script.google.com/macros/s/AKfycbxkjP0agqIIqPadbJ1FVstUd1gJ923QZoZvq_K5Gsy_pwNI3n3Tqrcy3wByxC-rW8cF/exec',
   supabaseAnonKey: '',
   examQuestionCount: 10,
   examDurationMinutes: 25,
